@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mussoorie — Roam Local | Smart Travel Planning Platform</title>
+  <meta name="description" content="Explore Mussoorie like a local. Discover hidden waterfalls, Landour heritage walks, Garhwali kitchens, scooter routes, and custom itineraries built around your budget and pace.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1C1C' stroke-width='1.8'%3E%3Ccircle cx='12' cy='7' r='2.6'/%3E%3Cpath d='M2.5 19.5L8.6 11.2L12.6 15.8L16.2 10.6L21.5 19.5H2.5Z' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Observer.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- 01 · PRELOADER -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__top">
+        <span class="preloader__brand">Mussoorie <span>/ Roam Local</span></span>
+        <span class="preloader__count" id="preloader-count">0%</span>
+      </div>
+
+      <div class="preloader__stack">
+        <figure class="preloader__card preloader__card--1 media-frame">
+          <img src="assets/images/preloader-1.webp" width="750" height="1000" alt="Mall Road evening lights in Mussoorie" loading="eager" fetchpriority="high" decoding="async">
+        </figure>
+        <figure class="preloader__card preloader__card--2 media-frame">
+          <img src="assets/images/preloader-2.webp" width="750" height="1000" alt="Landour pine forest trail" loading="eager" fetchpriority="high" decoding="async">
+        </figure>
+        <figure class="preloader__card preloader__card--3 media-frame">
+          <img src="assets/images/preloader-3.webp" width="1280" height="720" alt="Snow-capped Himalayan peaks above Mussoorie ridge" loading="eager" fetchpriority="high" decoding="async">
+        </figure>
+        <figure class="preloader__card preloader__card--4 media-frame">
+          <img src="assets/images/preloader-4.webp" width="1280" height="720" alt="Mountain waterfall cascade near Mussoorie" loading="eager" fetchpriority="high" decoding="async">
+        </figure>
+        <figure class="preloader__card preloader__card--5 media-frame">
+          <img src="assets/images/preloader-5.webp" width="750" height="1000" alt="Cozy mountain cafe cup overlooking Doon Valley" loading="eager" fetchpriority="high" decoding="async">
+        </figure>
+        <figure class="preloader__card preloader__card--hero media-frame" id="preloader-hero-card">
+          <img src="assets/images/hero-mussoorie.webp" width="1600" height="900" alt="Misty Mussoorie ridge at sunrise" loading="eager" fetchpriority="high" decoding="async">
+        </figure>
+      </div>
+
+      <div class="preloader__bottom">
+        <p class="preloader__tagline">Explore like a local. Travel unhurried.</p>
+        <div class="preloader__bar" aria-hidden="true">
+          <span class="preloader__bar-fill" id="preloader-bar-fill"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 · FIXED NAVIGATION -->
+  <header class="nav" id="site-nav">
+    <nav class="nav__bar" aria-label="Primary navigation">
+      <div class="nav__left">
+        <a href="#places-gallery" class="nav__link">Places</a>
+        <a href="#stays" class="nav__link">Stays &amp; Transit</a>
+        <a href="#food-experiences" class="nav__link">Food</a>
+        <a href="#guides" class="nav__link">Guides</a>
+      </div>
+
+      <a href="#top" class="nav__brand" aria-label="Mussoorie Local Pilot Home">
+        <svg class="nav__mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="7" r="2.6" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M2.5 19.5L8.6 11.2L12.6 15.8L16.2 10.6L21.5 19.5H2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+        <span class="nav__brand-text">
+          <span class="nav__brand-name">Mussoorie</span>
+          <span class="nav__badge">Local Pilot</span>
+        </span>
+      </a>
+
+      <div class="nav__right">
+        <a href="#plan" class="nav__cta">Plan a trip</a>
+        <button type="button" class="nav__toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
+          <span class="nav__toggle-line"></span>
+          <span class="nav__toggle-line"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- FULL-SCREEN MOBILE MENU OVERLAY -->
+  <div class="menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
+    <div class="menu__inner">
+      <div class="menu__meta">
+        <span class="eyebrow">Uttarakhand · 2,005m</span>
+        <button type="button" class="menu__close" id="menu-close" aria-label="Close navigation menu">Close ✕</button>
+      </div>
+      <ul class="menu__list">
+        <li><a href="#places-gallery" class="menu__link"><span>01</span> Places &amp; Hidden Gems</a></li>
+        <li><a href="#manifesto" class="menu__link"><span>02</span> Best Time to Visit</a></li>
+        <li><a href="#stays" class="menu__link"><span>03</span> Stays, Scooters &amp; Transit</a></li>
+        <li><a href="#food-experiences" class="menu__link"><span>04</span> Food &amp; Experiences</a></li>
+        <li><a href="#guides" class="menu__link"><span>05</span> Local Guides</a></li>
+        <li><a href="#plan" class="menu__link"><span>06</span> Personalized Trip Planner</a></li>
+      </ul>
+      <div class="menu__foot">
+        <p>Roam Local Pilot Module · Mussoorie &amp; Dhanaulti</p>
+        <p id="menu-clock">IST --:--</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- 03 · HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="hero__stage">
+        <figure class="hero__media media-frame" id="hero-media">
+          <img src="assets/images/hero-mussoorie.webp" width="1600" height="900" alt="Misty Mussoorie ridge and Landour sunrise over the Garhwal hills" loading="eager" fetchpriority="high" decoding="async">
+          <div class="hero__scrim" aria-hidden="true"></div>
+        </figure>
+
+        <div class="hero__content container">
+          <div class="hero__top-row">
+            <p class="eyebrow hero__label">(01) Smart Local Travel · Uttarakhand, India</p>
+            <div class="hero__ticker" aria-live="polite">
+              <span class="hero__ticker-dot" aria-hidden="true"></span>
+              <span class="hero__ticker-zone" id="hero-ticker-zone">Landour · 30.46°N 78.10°E</span>
+              <span class="hero__ticker-sep" aria-hidden="true">·</span>
+              <time class="hero__clock" id="hero-clock">IST --:--</time>
+            </div>
+          </div>
+
+          <div class="hero__headline-wrap">
+            <h1 class="hero__title" id="hero-heading">
+              <span class="hero__line">Mussoorie, slower.</span>
+              <span class="hero__line">Explore <em>like a local.</em></span>
+            </h1>
+          </div>
+
+          <div class="hero__bottom-row">
+            <p class="hero__lede">Discover hidden waterfalls, colonial ridges, Garhwali kitchens, scooter routes, and custom itineraries built around your budget and pace.</p>
+            <div class="hero__actions">
+              <a href="#plan" class="pill-btn pill-btn--light">Build your itinerary</a>
+              <a href="#places-gallery" class="hero__scroll-hint">Scroll to explore ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · MANIFESTO & BEST TIME TO VISIT -->
+    <section class="manifesto section" id="manifesto" aria-labelledby="manifesto-heading">
+      <div class="container manifesto__grid">
+        <div class="manifesto__copy">
+          <p class="eyebrow">(02) When to go</p>
+          <h2 class="manifesto__heading" id="manifesto-heading" data-split-heading>An all-weather hill station, three distinct moods.</h2>
+          <p class="manifesto__intro">Mussoorie transforms dramatically across the calendar—from crisp Himalayan clarity and the winter-line sunset to monsoon cloud forests and cool summer escapes above the plains.</p>
+
+          <div class="season-tabs" role="tablist" aria-label="Seasonal travel guide">
+            <button type="button" class="season-tab is-active" role="tab" aria-selected="true" aria-controls="season-panel" data-season="spring-summer" id="tab-spring-summer">Spring &amp; Summer · Mar–Jun</button>
+            <button type="button" class="season-tab" role="tab" aria-selected="false" aria-controls="season-panel" data-season="monsoon" id="tab-monsoon">Monsoon · Jul–Sep</button>
+            <button type="button" class="season-tab" role="tab" aria-selected="false" aria-controls="season-panel" data-season="autumn-winter" id="tab-autumn-winter">Autumn &amp; Winter · Oct–Feb</button>
+          </div>
+
+          <div class="season-panel" id="season-panel" role="tabpanel" aria-labelledby="tab-spring-summer">
+            <div class="season-panel__meta">
+              <div>
+                <span class="season-panel__kicker">Weather</span>
+                <p id="season-weather">15°C – 28°C · Clear sunny mornings, crisp evening breeze</p>
+              </div>
+              <div>
+                <span class="season-panel__kicker">Crowd Level</span>
+                <p id="season-crowd">High (Peak May–Jun)</p>
+              </div>
+            </div>
+            <div class="season-panel__activities">
+              <span class="season-panel__kicker">Best Activities</span>
+              <ul id="season-activities">
+                <li>Early-morning Kempty Falls before 09:00</li>
+                <li>Shaded deodar walks through Landour &amp; Cloud End</li>
+                <li>Golden-hour stroll along Camel's Back Road</li>
+                <li>Full-day scooter ride to Dhanaulti pine ridges</li>
+              </ul>
+            </div>
+            <p class="season-panel__tip"><strong>Local Timing Tip:</strong> <span id="season-tip">Avoid driving onto Mall Road after 11:00 in May–June; rent a two-wheeler or walk up to Landour via Picture Palace early in the morning.</span></p>
+          </div>
+        </div>
+
+        <div class="manifesto__visuals">
+          <figure class="mf__pic mf__pic--main media-frame">
+            <img src="assets/images/manifesto-main.webp" width="800" height="1000" alt="Winter-Line sunset horizon over misty pine ridges in Mussoorie" loading="lazy" decoding="async">
+          </figure>
+          <figure class="mf__pic mf__pic--small media-frame">
+            <img src="assets/images/manifesto-small.webp" width="750" height="1000" alt="Warm cup of tea overlooking Doon Valley from a hillside terrace" loading="lazy" decoding="async">
+          </figure>
+          <div class="mf__pill" aria-label="Winter-Line phenomenon timing">
+            <span class="mf__pill-dot" aria-hidden="true"></span>
+            <span>Winter-Line · 17:30</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · PLACES, HIDDEN GEMS & NEARBY DESTINATIONS -->
+    <section class="journeys" id="places-gallery" aria-labelledby="places-heading">
+      <div class="journeys__sticky">
+        <div class="journeys__head container">
+          <div class="journeys__title-block">
+            <p class="eyebrow">(03) Places &amp; Hidden Gems</p>
+            <h2 class="journeys__heading" id="places-heading" data-split-heading>Eleven corners of the ridge.</h2>
+          </div>
+
+          <div class="journeys__controls">
+            <div class="filter-pills" role="group" aria-label="Filter Mussoorie places">
+              <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All (11)</button>
+              <button type="button" class="filter-pill" data-filter="famous" aria-pressed="false">Famous</button>
+              <button type="button" class="filter-pill" data-filter="hidden" aria-pressed="false">Hidden Gems</button>
+              <button type="button" class="filter-pill" data-filter="waterfalls" aria-pressed="false">Waterfalls</button>
+              <button type="button" class="filter-pill" data-filter="nearby" aria-pressed="false">Nearby</button>
+            </div>
+            <div class="journeys__status">
+              <span class="journeys__counter" id="places-counter">01 / 11</span>
+              <div class="journeys__progress" aria-hidden="true">
+                <span class="journeys__progress-fill" id="places-progress-fill"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="journeys__viewport" id="places-viewport">
+          <svg class="journeys__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+            <path id="journeys-wave-path" d="M0,40 Q180,10 360,40 T720,40 T1080,40 T1440,40" fill="none" stroke="currentColor" stroke-width="1"/>
+          </svg>
+
+          <div class="journeys__track" id="places-track">
+            <!-- 11 Grounded Mussoorie Place Cards -->
+            <article class="place-card" data-place-id="mall-road" data-zone-id="mall-road" data-categories="famous">
+              <figure class="place-card__media media-frame">
+                <img src="assets/images/place-mall-road.webp" width="800" height="1000" alt="Evening promenade along Mall Road ridge in Mussoorie" loading="lazy" decoding="async">
+                <span class="place-card__num">01</span>
+              </figure>
+              <div class="place-card__body">
+                <div class="place-card__meta"><span>Famous · Mall Road</span><span>Evening · 2.5 hrs</span></div>
+                <h3 class="place-card__title">Mall Road</h3>
+                <p class="place-card__desc">Bustling ridge between Library Chowk &amp; Kulri Bazaar; colonial buildings, shops, rickshaws/golf carts, and hillside cafes.</p>
+                <p class="place-card__tip">Tip: Walk after 17:00 when private vehicles pause.</p>
+              </div>
+            </article>
+
+            <article class="place-card" data-place-id="landour" data-zone-id="landour" data-categories="famous">
+              <figure class="place-card__media media-frame">
+                <img src="assets/images/place-landour.webp" width="800" height="1000" alt="Deodar-lined colonial lane in Landour near Char Dukan" loading="lazy" decoding="async">
+                <span class="place-card__num">02</span>
+              </figure>
+              <div class="place-card__body">
+                <div class="place-card__meta"><span>Famous · Landour</span><span>Morning–Afternoon · 4 hrs</span></div>
+                <h3 class="place-card__title">Landour</h3>
+                <p class="place-card__desc">Quiet colonial hamlet above town; Char Dukan, Sister Bazaar, Landour Clock Tower, and cedar-shaded deodar trails.</p>
+                <p class="place-card__tip">Tip: Walk the 4 km Chakkar loop on foot without rushing.</p>
+              </div>
+            </article>
+
+            <article class="place-card" data-place-id="gun-hill" data-zone-id="gun-hill" data-categories="famous">
+              <figure class="place-card__media media-frame">
+                <img src="assets/images/place-gun-hill.webp" width="800" height="1000" alt="Gun Hill cable car ropeway overlooking Doon Valley" loading="lazy" decoding="async">
+                <span class="place-card__num">03</span>
+              </figure>
+              <div class="place-card__body">
+                <div class="place-card__meta"><span>Famous · Gun Hill</span><span>Late Afternoon · 1.5 hrs</span></div>
+                <h3 class="place-card__title">Gun Hill</h3>
+                <p class="place-card__desc">Second-highest peak; cable car/ropeway ride from Mall Road, 360° Doon Valley views, and Garhwali attire photo stalls.</p>
+                <p class="place-card__tip">Tip: Ride the ropeway up and stroll the paved path down.</p>
+              </div>
+            </article>
+
+            <article class="place-card" data-place-id="camels-back" data-zone-id="camels-back" data-categories="famous">
+              <figure class="place-card__media media-frame">
+                <img src="assets/images/place-camels-back.webp" width="800" height="1000" alt="Peaceful sunset walk on Camel's Back Road" loading="lazy" decoding="async">
+                <span class="place-card__num">04</span>
+              </figure>
+              <div class="place-card__body">
+                <div class="place-card__meta"><span>Famous · Camel's Back</span><span>Morning/Sunset · 1.5 hrs</span></div>
+                <h3 class="place-card__title">Camel's Back Road</h3>
+                <p class="place-card__desc">3–4 km peaceful walk named after the camel-hump rock formation; ideal sunset promenade overlooking the Doon lights.</p>
+                <p class="place-card__tip">Tip: Pause at Hawa Ghar bench just before dusk.</p>
+              </div>
+            </article>
+
+            <article class="place-card" data-place-id="george-everest" data-zone-id="george-everest" data-categories="famous">
+              <figure class="place-card__media media-frame">
+                <img src="assets/images/place-george-everest.webp" width="800" height="1000" alt="Historic Park Estate and ridge trail at George Everest Peak" loading="lazy" decoding="async">
+                <span class="place-card__num">05</span>
+              </figure>
+              <div class="place-card__body">
+                <div class="place-card__meta"><span>Famous · George Everest</span><span>Morning/Late Aft · 2.5 hrs</span></div>
+                <h3 class="place-card__title">George Everest's House &amp; Peak</h3>
+                <p class="place-card__desc">1832 historic surveyor estate (Park Estate) paired with a light scenic ridge trek and sweeping Aglar valley views.</p>
+                <p class="place-card__tip">Tip: Take a scooter to the gate, then hike the open crest.</p>
+              </div>
+            </article>
+
+            <article class="place-card" data-place-id="kempty-falls" data-zone-id="kempty-falls" data-categories="famous,waterfalls">
+              <figure class="place-card__media media-frame">
+                <img src="assets/images/place-kempty-falls.webp" width="800" height="1000" alt="Multi-level mountain cascade at Kempty Falls" loading="lazy" decoding="async">
+                <span class="place-card__num">06</span>
+              </figure>
+              <div class="place-card__body">
+                <div class="place-card__meta"><span>Waterfall · Kempty Falls</span><span>Early Morning · 2.5 hrs</span></div>
+                <h3 class="place-card__title">Kempty Falls</h3>
+                <p class="place-card__desc">Iconic ~40 ft multi-level waterfall (~20 km / 45 min drive); cable car &amp; valley picnic pools.</p>
+                <p class="place-card__tip">Tip: Go early morning (before 09:00) to beat crowds.</p>
+              </div>
+            </article>
+
+            <article class="place-card" data-place-id="dalai-hills" data-zone-id="dalai-hills" data-categories="hidden">
+              <figure class="place-card__media media-frame">
+                <img src="assets/images/place-dalai-hills.webp" width="800" height="1000" alt="Prayer flags fluttering over pine ridge at Dalai Hills" loading="lazy" decoding="async">
+                <span class="place-card__num">07</span>
+              </figure>
+              <div class="place-card__body">
+                <div class="place-card__meta"><span>Hidden Gem · Dalai Hills</span><span>Morning/Late Aft · 2 hrs</span></div>
+                <h3 class="place-card__title">Dalai Hills &amp; Happy Valley</h3>
+                <p class="place-card__desc">Tibetan heritage, fluttering prayer flags, Shedup Choephelling Monastery (est. 1964), and serene forested walks.</p>
+                <p class="place-card__tip">Tip: Walk up from the monastery trailhead in Happy Valley.</p>
+              </div>
+            </article>
+
+            <article class="place-card" data-place-id="cloud-end" data-zone-id="cloud-end" data-categories="hidden">
+              <figure class="place-card__media media-frame">
+                <img src="assets/images/place-cloud-end.webp" width="800" height="1000" alt="Dense oak forest viewpoint at Cloud End western boundary" loading="lazy" decoding="async">
+                <span class="place-card__num">08</span>
+              </figure>
+              <div class="place-card__body">
+                <div class="place-card__meta"><span>Hidden Gem · Cloud End</span><span>Morning · 2 hrs</span></div>
+                <h3 class="place-card__title">Cloud End (Cloud's End)</h3>
+                <p class="place-card__desc">8 km west of Library Chowk; dense oak forests and sweeping western Doon Valley drop-offs.</p>
+                <p class="place-card__tip">Tip: Search "Cloud End Viewpoint Original" on maps.</p>
+              </div>
+            </article>
+
+            <article class="place-card" data-place-id="jharipani" data-zone-id="jharipani" data-categories="hidden,waterfalls">
+              <figure class="place-card__media media-frame">
+                <img src="assets/images/place-jharipani.webp" width="800" height="1000" alt="Quiet mossy cascade at Jharipani Falls below Mussoorie" loading="lazy" decoding="async">
+                <span class="place-card__num">09</span>
+              </figure>
+              <div class="place-card__body">
+                <div class="place-card__meta"><span>Hidden Gem · Waterfall</span><span>Morning · 1.5 hrs</span></div>
+                <h3 class="place-card__title">Jharipani Falls</h3>
+                <p class="place-card__desc">Quiet, uncrowded waterfall ~9 km south along the Dehradun route reached via a short hillside trail.</p>
+                <p class="place-card__tip">Tip: Calm alternative to Kempty; wear grippy shoes.</p>
+              </div>
+            </article>
+
+            <article class="place-card" data-place-id="heritage-churches" data-zone-id="landour" data-categories="hidden">
+              <figure class="place-card__media media-frame">
+                <img src="assets/images/place-churches.webp" width="800" height="1000" alt="Stone facade of St. Paul's Church framed by Landour deodars" loading="lazy" decoding="async">
+                <span class="place-card__num">10</span>
+              </figure>
+              <div class="place-card__body">
+                <div class="place-card__meta"><span>Hidden Gem · Landour</span><span>Morning/Aft · 1 hr</span></div>
+                <h3 class="place-card__title">Heritage Churches</h3>
+                <p class="place-card__desc">Christ Church (1836), Central Methodist Church, and St. Paul's Church standing beneath quiet Landour deodars.</p>
+                <p class="place-card__tip">Tip: Combine St. Paul's with Char Dukan breakfast.</p>
+              </div>
+            </article>
+
+            <article class="place-card" data-place-id="dhanaulti" data-zone-id="dhanaulti" data-categories="nearby">
+              <figure class="place-card__media media-frame">
+                <img src="assets/images/place-dhanaulti.webp" width="800" height="1000" alt="Winding pine-bordered mountain highway toward Dhanaulti" loading="lazy" decoding="async">
+                <span class="place-card__num">11</span>
+              </figure>
+              <div class="place-card__body">
+                <div class="place-card__meta"><span>Nearby Excursion · Dhanaulti</span><span>Full Day · 7 hrs</span></div>
+                <h3 class="place-card__title">Dhanaulti</h3>
+                <p class="place-card__desc">~2.5-hour scenic bike or cab ride through pine forests, Suwakholi bends, and winding mountain valleys.</p>
+                <p class="place-card__tip">Tip: Depart by 08:30 with warm layers and a full tank.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · ZOOM-THROUGH TRANSITION -->
+    <section class="zoom" id="arrive" aria-labelledby="zoom-heading">
+      <div class="zoom__stage">
+        <div class="zoom__sides" aria-hidden="true">
+          <span class="zoom__side zoom__side--left">Leave the plains</span>
+          <span class="zoom__side zoom__side--right"><em>at the bend</em></span>
+        </div>
+
+        <figure class="zoom__window media-frame">
+          <img src="assets/images/zoom-canopy.webp" width="1600" height="1200" alt="Aerial misty deodar forest canopy above Mussoorie ridge" loading="lazy" decoding="async">
+          <div class="zoom__scrim" aria-hidden="true"></div>
+        </figure>
+
+        <div class="zoom__reveal container">
+          <p class="eyebrow eyebrow--light">(04) Stays &amp; Mobility</p>
+          <h2 class="zoom__heading" id="zoom-heading">Stay close, move light.</h2>
+          <p class="zoom__lede">From ₹1,500 Mall Road stays and backpacker hostels to narrow-lane scooters and local buses.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · STAYS, SCOOTER RENTALS & GETTING AROUND -->
+    <section class="retreats section" id="stays" aria-labelledby="stays-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">(04) Stays, Scooters &amp; Getting Around</p>
+          <h2 class="section-head__title" id="stays-heading" data-split-heading>Where to sleep, how to climb, and routes in.</h2>
+        </div>
+
+        <div class="retreats__stack">
+          <article class="retreat" data-stay-id="stay-hotels">
+            <div class="retreat__inner">
+              <div class="retreat__shade" aria-hidden="true"></div>
+              <div class="retreat__grid">
+                <div class="retreat__copy">
+                  <div class="retreat__top">
+                    <span class="retreat__code">S.01</span>
+                    <span class="retreat__badge">Mall Road · ₹1,500–₹3,000/night</span>
+                  </div>
+                  <h3 class="retreat__title">Budget &amp; Mid-Range Hotels</h3>
+                  <p class="retreat__desc">Walkable ridge bases near Picture Palace, Kulri, and Library Chowk so you can step straight onto Mall Road without evening cab hassles.</p>
+                  <ul class="retreat__chips" aria-label="Recommended Mall Road stays">
+                    <li>Hotel Pavilion</li>
+                    <li>Hotel Mayur</li>
+                    <li>Hotel Hill Queen</li>
+                    <li>Hotel Silver Rock</li>
+                    <li>Hotel Padmini Niwas</li>
+                    <li>Hotel Honeymoon Inn</li>
+                    <li>Mango Tree Courtyard</li>
+                    <li>Crystal Palace</li>
+                    <li>Hotel Phoenix</li>
+                    <li>Himalayan Club</li>
+                    <li>Hotel Paradise Mansion</li>
+                    <li>Shiva Continental</li>
+                    <li>Savoy Residency</li>
+                    <li>Hotel Skylark</li>
+                  </ul>
+                </div>
+                <figure class="retreat__media media-frame">
+                  <img src="assets/images/stay-hotels.webp" width="800" height="1000" alt="Sunlit heritage and hillside hotel room overlooking Mussoorie ridge" loading="lazy" decoding="async">
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="retreat" data-stay-id="stay-hostels">
+            <div class="retreat__inner">
+              <div class="retreat__shade" aria-hidden="true"></div>
+              <div class="retreat__grid">
+                <div class="retreat__copy">
+                  <div class="retreat__top">
+                    <span class="retreat__code">S.02</span>
+                    <span class="retreat__badge">₹550–₹2,200/night · Verified Partner Slot</span>
+                  </div>
+                  <h3 class="retreat__title">Backpacker Hostels &amp; Homestays</h3>
+                  <p class="retreat__desc">Social dorms and private rooms for solo wanderers and small groups, paired with verified local homestays in quieter hillsides.</p>
+                  <ul class="retreat__list">
+                    <li><strong>Hostels:</strong> goStops Mussoorie, The Hosteller, Shalom Backpackers, Zostel Mussoorie</li>
+                    <li><strong>Verified Homestays Partner Slot:</strong> Curated family stays in Landour, Happy Valley &amp; Jharipani</li>
+                    <li><strong>Local Advantage:</strong> Early scooter pickups and walkable Landour trail access</li>
+                  </ul>
+                </div>
+                <figure class="retreat__media media-frame">
+                  <img src="assets/images/stay-hostels.webp" width="800" height="1000" alt="Warm wooden hostel common room and homestay lounge in the hills" loading="lazy" decoding="async">
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="retreat" data-stay-id="mobility-scooter">
+            <div class="retreat__inner">
+              <div class="retreat__shade" aria-hidden="true"></div>
+              <div class="retreat__grid">
+                <div class="retreat__copy">
+                  <div class="retreat__top">
+                    <span class="retreat__code">S.03</span>
+                    <span class="retreat__badge">₹500–₹800/day · Two-Wheelers &amp; Footpaths</span>
+                  </div>
+                  <h3 class="retreat__title">Scooter Rentals &amp; Local Mobility</h3>
+                  <p class="retreat__desc">Two-wheelers are the most flexible way to climb steep Landour lanes and reach Cloud End, Jharipani, or Dhanaulti without traffic bottlenecks.</p>
+                  <ul class="retreat__list">
+                    <li><strong>Scooters &amp; Bikes:</strong> Pickups near Library Chowk &amp; Picture Palace (carry driving licence)</li>
+                    <li><strong>Walking &amp; Hiking Trails:</strong> Landour Chakkar, Camel's Back, Dalai Hills &amp; George Everest crest</li>
+                    <li><strong>Mall Road Transit:</strong> Cycle rickshaws &amp; eco golf carts during evening pedestrian hours</li>
+                    <li><strong>Local Taxis:</strong> Union cabs available for full-day group or family excursions</li>
+                  </ul>
+                </div>
+                <figure class="retreat__media media-frame">
+                  <img src="assets/images/mobility-scooter.webp" width="800" height="1000" alt="Scooter parked along a winding pine-lined mountain road" loading="lazy" decoding="async">
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="retreat" data-stay-id="transit-highway">
+            <div class="retreat__inner">
+              <div class="retreat__shade" aria-hidden="true"></div>
+              <div class="retreat__grid">
+                <div class="retreat__copy">
+                  <div class="retreat__top">
+                    <span class="retreat__code">S.04</span>
+                    <span class="retreat__badge">Air · Rail · Road via Dehradun</span>
+                  </div>
+                  <h3 class="retreat__title">How to Reach Mussoorie</h3>
+                  <p class="retreat__desc">Every gateway converges at Dehradun before climbing 34 km of forested switchbacks into the Garhwal hills.</p>
+                  <ul class="retreat__list">
+                    <li><strong>Air:</strong> Jolly Grant Airport, Dehradun (~55–60 km, cab/taxi transfer ~2 hrs)</li>
+                    <li><strong>Train:</strong> Dehradun Railway Station (~30–35 km, taxis &amp; buses right outside station)</li>
+                    <li><strong>Road:</strong> Dehradun–Mussoorie Highway (state buses, Volvo coaches, private cabs from Delhi/North India)</li>
+                  </ul>
+                </div>
+                <figure class="retreat__media media-frame">
+                  <img src="assets/images/transit-highway.webp" width="800" height="1000" alt="Curving Dehradun to Mussoorie mountain highway climbing through pines" loading="lazy" decoding="async">
+                </figure>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · FOOD SPECIALTIES, CAFES & ACTIVITIES -->
+    <section class="experiences section" id="food-experiences" aria-labelledby="exp-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">(05) Food &amp; Experiences</p>
+          <h2 class="section-head__title" id="exp-heading" data-split-heading>Garhwali kitchens, heritage bakeries, and ridge rides.</h2>
+          <p class="section-head__sub">Select any card to expand details.</p>
+        </div>
+
+        <div class="exp-grid" id="exp-grid">
+          <article class="exp-card exp-card--a" data-exp-id="exp-garhwali-thali">
+            <button type="button" class="exp-card__trigger" aria-label="Open Authentic Garhwali Thali details">
+              <figure class="exp-card__media media-frame" style="--ar: 4 / 5;">
+                <img src="assets/images/exp-garhwali-thali.webp" width="800" height="1000" alt="Brass plate of authentic Garhwali Thali with pahadi greens and lentil curries" loading="lazy" decoding="async">
+              </figure>
+              <div class="exp-card__meta">
+                <span class="exp-card__num">01</span>
+                <div>
+                  <h3 class="exp-card__title">Authentic Garhwali Thali</h3>
+                  <p class="exp-card__sub">Traditional regional Uttarakhand platter at local Mall Road eateries.</p>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <article class="exp-card exp-card--b" data-exp-id="exp-landour-bakehouse">
+            <button type="button" class="exp-card__trigger" aria-label="Open Landour Bakehouse details">
+              <figure class="exp-card__media media-frame" style="--ar: 1 / 1;">
+                <img src="assets/images/exp-landour-bakehouse.webp" width="800" height="800" alt="Artisan pastries and sourdough bakes at Landour Bakehouse" loading="lazy" decoding="async">
+              </figure>
+              <div class="exp-card__meta">
+                <span class="exp-card__num">02</span>
+                <div>
+                  <h3 class="exp-card__title">Landour Bakehouse</h3>
+                  <p class="exp-card__sub">Fresh pastries, artisan bakes &amp; vintage ambiance (Sister Bazaar, Landour).</p>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <article class="exp-card exp-card--c" data-exp-id="exp-cafe-ivy">
+            <button type="button" class="exp-card__trigger" aria-label="Open Cafe Ivy details">
+              <figure class="exp-card__media media-frame" style="--ar: 3 / 4;">
+                <img src="assets/images/exp-cafe-ivy.webp" width="750" height="1000" alt="Steaming coffee and hillside terrace seating at Cafe Ivy in Char Dukan" loading="lazy" decoding="async">
+              </figure>
+              <div class="exp-card__meta">
+                <span class="exp-card__num">03</span>
+                <div>
+                  <h3 class="exp-card__title">Cafe Ivy</h3>
+                  <p class="exp-card__sub">Coffee, pizzas &amp; pastas in quiet Char Dukan, Landour.</p>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <article class="exp-card exp-card--d" data-exp-id="exp-chic-chocolate">
+            <button type="button" class="exp-card__trigger" aria-label="Open The Chic Chocolate details">
+              <figure class="exp-card__media media-frame" style="--ar: 4 / 3;">
+                <img src="assets/images/exp-chic-chocolate.webp" width="1000" height="750" alt="Homemade chocolates and warm waffles at The Chic Chocolate on Mall Road" loading="lazy" decoding="async">
+              </figure>
+              <div class="exp-card__meta">
+                <span class="exp-card__num">04</span>
+                <div>
+                  <h3 class="exp-card__title">The Chic Chocolate</h3>
+                  <p class="exp-card__sub">Iconic Mall Road spot for homemade chocolates &amp; European treats.</p>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <article class="exp-card exp-card--e" data-exp-id="exp-tibetan-momos">
+            <button type="button" class="exp-card__trigger" aria-label="Open Kalsang Friends Corner and Doma's Café details">
+              <figure class="exp-card__media media-frame" style="--ar: 4 / 5;">
+                <img src="assets/images/exp-tibetan-momos.webp" width="800" height="1000" alt="Steaming Tibetan momos and hearty thukpa bowls in Mussoorie" loading="lazy" decoding="async">
+              </figure>
+              <div class="exp-card__meta">
+                <span class="exp-card__num">05</span>
+                <div>
+                  <h3 class="exp-card__title">Kalsang Friends Corner &amp; Doma's Café</h3>
+                  <p class="exp-card__sub">Tibetan momos, thukpa &amp; Asian plates (Mall Road &amp; Landour).</p>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <article class="exp-card exp-card--f" data-exp-id="exp-lovely-omelette">
+            <button type="button" class="exp-card__trigger" aria-label="Open Lovely Omelette Centre details">
+              <figure class="exp-card__media media-frame" style="--ar: 1 / 1;">
+                <img src="assets/images/exp-lovely-omelette.webp" width="800" height="800" alt="Spiced cheese omelette and toasted bread at Lovely Omelette Centre" loading="lazy" decoding="async">
+              </figure>
+              <div class="exp-card__meta">
+                <span class="exp-card__num">06</span>
+                <div>
+                  <h3 class="exp-card__title">Lovely Omelette Centre</h3>
+                  <p class="exp-card__sub">Legendary Mall Road street-food landmark.</p>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <article class="exp-card exp-card--g" data-exp-id="exp-rokeby-cafes">
+            <button type="button" class="exp-card__trigger" aria-label="Open Little Llama, Emily's at Rokeby, Urban Turban and The Tavern details">
+              <figure class="exp-card__media media-frame" style="--ar: 3 / 4;">
+                <img src="assets/images/exp-rokeby-cafes.webp" width="750" height="1000" alt="Warm stone-and-timber heritage dining interior at Rokeby in Landour" loading="lazy" decoding="async">
+              </figure>
+              <div class="exp-card__meta">
+                <span class="exp-card__num">07</span>
+                <div>
+                  <h3 class="exp-card__title">Little Llama, Emily's at Rokeby, Urban Turban &amp; The Tavern</h3>
+                  <p class="exp-card__sub">Curated cafe &amp; dining picks across town and Landour.</p>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <article class="exp-card exp-card--h" data-exp-id="exp-dhanaulti-ride">
+            <button type="button" class="exp-card__trigger" aria-label="Open Signature Adventures details">
+              <figure class="exp-card__media media-frame" style="--ar: 4 / 3;">
+                <img src="assets/images/exp-dhanaulti-ride.webp" width="1000" height="750" alt="Golden-hour scooter ride along the Mussoorie to Dhanaulti pine ridge" loading="lazy" decoding="async">
+              </figure>
+              <div class="exp-card__meta">
+                <span class="exp-card__num">08</span>
+                <div>
+                  <h3 class="exp-card__title">Signature Adventures</h3>
+                  <p class="exp-card__sub">Gun Hill Ropeway, George Everest Light Trek, and the 2.5-hr Mussoorie–Dhanaulti Scooter Ride.</p>
+                </div>
+              </div>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLIP LIGHTBOX MODAL -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+      <div class="lightbox__backdrop" data-lightbox-close></div>
+      <div class="lightbox__dialog">
+        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close lightbox">Close ✕</button>
+        <div class="lightbox__stage" id="lightbox-stage"></div>
+        <div class="lightbox__caption">
+          <span class="eyebrow eyebrow--light" id="lightbox-sub">Experience</span>
+          <h3 class="lightbox__title" id="lightbox-title">Title</h3>
+          <p class="lightbox__desc" id="lightbox-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 09 · MUSSOORIE ZONES & TRAILS STRIP -->
+    <section class="places section" id="zones" aria-label="Mussoorie zones and trails">
+      <div class="container">
+        <p class="eyebrow">(06) Mussoorie Zones &amp; Trails</p>
+        <div class="places__rows">
+          <p class="places__row">Mall Road <span>·</span> Landour <span>·</span> Gun Hill <span>·</span> Camel's Back <span>·</span> George Everest</p>
+          <p class="places__row">Cloud End <span>·</span> Dalai Hills <span>·</span> Kempty Falls <span>·</span> Jharipani <span>·</span> Dhanaulti</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · OPTIONAL LOCAL GUIDES & TRAVELER NOTES -->
+    <section class="journal section" id="guides" aria-labelledby="guides-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">(07) Local Guides &amp; Tracks</p>
+          <h2 class="section-head__title" id="guides-heading" data-split-heading>Go solo, or walk with a storyteller.</h2>
+        </div>
+
+        <div class="letters" id="letters">
+          <div class="letters__tabs" role="tablist" aria-label="Local guide tracks">
+            <button type="button" class="letters__tab is-active" role="tab" aria-selected="true" aria-controls="guide-postcard" data-guide-index="0" id="guide-tab-0">
+              <span class="letters__tab-num">01</span>
+              <span class="letters__tab-name">Explore Independently</span>
+              <span class="letters__bar" aria-hidden="true"><span class="letters__bar-fill"></span></span>
+            </button>
+            <button type="button" class="letters__tab" role="tab" aria-selected="false" aria-controls="guide-postcard" data-guide-index="1" id="guide-tab-1">
+              <span class="letters__tab-num">02</span>
+              <span class="letters__tab-name">Landour &amp; Colonial Heritage Guide</span>
+              <span class="letters__bar" aria-hidden="true"><span class="letters__bar-fill"></span></span>
+            </button>
+            <button type="button" class="letters__tab" role="tab" aria-selected="false" aria-controls="guide-postcard" data-guide-index="2" id="guide-tab-2">
+              <span class="letters__tab-num">03</span>
+              <span class="letters__tab-name">Hidden Gems &amp; Waterfall Trail Guide</span>
+              <span class="letters__bar" aria-hidden="true"><span class="letters__bar-fill"></span></span>
+            </button>
+            <button type="button" class="letters__tab" role="tab" aria-selected="false" aria-controls="guide-postcard" data-guide-index="3" id="guide-tab-3">
+              <span class="letters__tab-num">04</span>
+              <span class="letters__tab-name">Garhwali Food &amp; Cafe Trail Guide</span>
+              <span class="letters__bar" aria-hidden="true"><span class="letters__bar-fill"></span></span>
+            </button>
+          </div>
+
+          <div class="postcard" id="guide-postcard" role="tabpanel" aria-labelledby="guide-tab-0">
+            <div class="postcard__tilt" id="postcard-tilt">
+              <figure class="postcard__media media-frame">
+                <img id="guide-image" src="assets/images/guide-independent.webp" width="750" height="1000" alt="Solo traveler with printed pocket map and journal overlooking pine valley" loading="lazy" decoding="async">
+              </figure>
+              <div class="postcard__body">
+                <div class="postcard__stamp" id="guide-stamp" aria-hidden="true">SELF-GUIDED · 2005M</div>
+                <p class="eyebrow" id="guide-kicker">Track 01 · Self-Guided</p>
+                <h3 class="postcard__title" id="guide-title">Self-Guided Routes &amp; Local Timing</h3>
+                <p class="postcard__summary" id="guide-summary">Designed for confident wanderers: move on your own clock using two-wheelers, quiet pedestrian loops, and offline-ready timing windows.</p>
+                <ul class="postcard__list" id="guide-highlights">
+                  <li>Beat crowds by hitting Kempty or Cloud End before 09:00</li>
+                  <li>Park at Picture Palace or Library and walk Mall Road &amp; Camel's Back</li>
+                  <li>Save offline pins for Cloud End Viewpoint Original and Jharipani trail</li>
+                </ul>
+                <div class="postcard__foot">
+                  <span id="guide-fee">Included · ₹0 Guide Fee</span>
+                  <a href="#plan" class="postcard__cta" id="guide-apply-btn">Select in planner →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infinite Traveler Notes Marquee -->
+      <div class="reviews" id="reviews-marquee" aria-label="Traveler local notes">
+        <div class="reviews__track" id="reviews-track">
+          <article class="review-card">
+            <p class="review-card__quote">“Reached Kempty at 7:45 AM on a rented Activa—had the upper pool almost to ourselves before the first tour buses rolled in.”</p>
+            <p class="review-card__meta">Aarav M. · Solo Scooter Trip · April</p>
+          </article>
+          <article class="review-card">
+            <p class="review-card__quote">“Walking the Landour Chakkar loop from Char Dukan past St. Paul's Church felt like stepping into another century—zero traffic noise.”</p>
+            <p class="review-card__meta">Meera K. · Heritage Walk · November</p>
+          </article>
+          <article class="review-card">
+            <p class="review-card__quote">“Dalai Hills in late afternoon had Tibetan prayer flags snapping in the breeze and a completely silent view over Happy Valley.”</p>
+            <p class="review-card__meta">Rohan &amp; Rhea · Offbeat Trail · October</p>
+          </article>
+          <article class="review-card">
+            <p class="review-card__quote">“Skipped expensive cabs and stayed near Library Chowk—walked Camel's Back at dusk and ate Garhwali thali right on Mall Road.”</p>
+            <p class="review-card__meta">Siddharth P. · Budget Stay · March</p>
+          </article>
+          <article class="review-card">
+            <p class="review-card__quote">“The 2.5-hour ride out to Dhanaulti through Suwakholi pines was the highlight of our 3-day Mussoorie loop.”</p>
+            <p class="review-card__meta">Ananya V. · Dhanaulti Ride · December</p>
+          </article>
+          <article class="review-card">
+            <p class="review-card__quote">“Search 'Cloud End Viewpoint Original' before leaving town—the oak trail beyond the gate has the crispest valley drop.”</p>
+            <p class="review-card__meta">Kabir S. · Local Tip · February</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · PERSONALIZED ITINERARY BUILDER & TRIP REQUEST -->
+    <section class="booking section" id="plan" aria-labelledby="plan-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">(08) Personalized Itinerary Builder</p>
+          <h2 class="section-head__title" id="plan-heading" data-split-heading>Shape your Mussoorie loop in seconds.</h2>
+        </div>
+
+        <div class="booking__grid">
+          <!-- Live Preview Card (.bv) -->
+          <aside class="bv" aria-label="Live trip preview">
+            <div class="bv__media media-frame" id="bv-media">
+              <img id="bv-image" src="assets/images/planner-default.webp" width="750" height="1000" alt="Morning mist rolling across Mussoorie valley ridges" loading="lazy" decoding="async">
+              <div class="bv__wipe" id="bv-wipe" aria-hidden="true"></div>
+            </div>
+
+            <div class="bv__body">
+              <div class="bv__top">
+                <span class="eyebrow" id="bv-season-pill">Autumn &amp; Winter · Crisp Views</span>
+                <span class="bv__mode" id="bv-mode-pill">Self-Guided</span>
+              </div>
+
+              <h3 class="bv__title" id="bv-title">Classic Ridge &amp; Landour</h3>
+              <p class="bv__stay-note" id="bv-stay-note">Mall Road hotel (₹1,500–₹3,000/night shared) + scooter/rickshaw + Garhwali thalis &amp; cafe stops</p>
+
+              <div class="bv__metrics">
+                <div>
+                  <span class="bv__label">Estimated Total</span>
+                  <p class="bv__price">₹<span id="bv-estimate">14400</span></p>
+                  <span class="bv__sub" id="bv-price-sub">3 days · 2 travellers · Budget Hotel</span>
+                </div>
+                <div>
+                  <span class="bv__label">Travellers</span>
+                  <div class="bv__icons" id="bv-traveller-icons" aria-label="2 travellers"></div>
+                </div>
+              </div>
+
+              <div class="bv__itinerary-preview" aria-live="polite">
+                <span class="bv__label">Live Day-by-Day Preview</span>
+                <ol class="bv__days" id="bv-days-preview"></ol>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Interactive Planner Form (.booking__form) -->
+          <form class="booking__form" id="planner-form" novalidate>
+            <div class="field">
+              <label for="plan-style" class="field__label">Trip Style / Focus</label>
+              <select id="plan-style" name="style" class="field__input">
+                <option value="classic">Classic Mussoorie &amp; Landour</option>
+                <option value="offbeat">Offbeat &amp; Hidden Gems</option>
+                <option value="adventure">Adventure &amp; Dhanaulti Ride</option>
+                <option value="food">Food &amp; Slow Travel</option>
+                <option value="custom">Custom Mix</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <span class="field__label">Duration</span>
+              <div class="seg-group" role="radiogroup" aria-label="Trip duration">
+                <label class="seg"><input type="radio" name="duration" value="1"><span>1 Day</span></label>
+                <label class="seg"><input type="radio" name="duration" value="2"><span>2 Days</span></label>
+                <label class="seg"><input type="radio" name="duration" value="3" checked><span>3 Days (Recommended)</span></label>
+                <label class="seg"><input type="radio" name="duration" value="4"><span>4 Days</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field__label">Budget Tier</span>
+              <div class="seg-group" role="radiogroup" aria-label="Budget tier">
+                <label class="seg"><input type="radio" name="budget" value="backpacker"><span>Backpacker Hostel</span></label>
+                <label class="seg"><input type="radio" name="budget" value="budget" checked><span>Budget Hotel (₹1.5k–3k/night)</span></label>
+                <label class="seg"><input type="radio" name="budget" value="midrange"><span>Mid-Range Comfort</span></label>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="plan-month" class="field__label">Travel Month</label>
+                <select id="plan-month" name="month" class="field__input"></select>
+              </div>
+
+              <div class="field">
+                <span class="field__label" id="travellers-label">Travellers (1–8)</span>
+                <div class="stepper" role="group" aria-labelledby="travellers-label">
+                  <button type="button" class="stepper__btn" id="traveller-minus" aria-label="Decrease travellers">−</button>
+                  <output class="stepper__val" id="traveller-count" for="traveller-minus traveller-plus">2</output>
+                  <button type="button" class="stepper__btn" id="traveller-plus" aria-label="Increase travellers">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field__label">Exploration Mode</span>
+              <div class="seg-group seg-group--2" role="radiogroup" aria-label="Exploration mode">
+                <label class="seg"><input type="radio" name="guide_mode" value="self-guided" checked><span>Explore Independently</span></label>
+                <label class="seg"><input type="radio" name="guide_mode" value="local-guide"><span>Include Optional Local Guide</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="plan-email" class="field__label">Email for Your Custom Itinerary</label>
+              <input type="email" id="plan-email" name="email" class="field__input" placeholder="you@example.com" autocomplete="email" required aria-describedby="plan-email-error">
+              <p class="field__error" id="plan-email-error" role="alert"></p>
+            </div>
+
+            <div class="booking__submit-row">
+              <button type="submit" class="btn-send" id="btn-send">
+                <span class="btn-send__text">Generate Itinerary &amp; Payload</span>
+                <span class="btn-send__arrow" aria-hidden="true">→</span>
+              </button>
+              <span class="booking__hint">Backend-ready JSON payload · No spam</span>
+            </div>
+
+            <!-- Result & Confirmation Panel -->
+            <div class="planner-result" id="planner-result" hidden aria-live="polite">
+              <div class="planner-result__head">
+                <div>
+                  <span class="eyebrow">Custom Itinerary Ready</span>
+                  <h3 class="planner-result__title" id="result-title">Your 3-Day Mussoorie Plan</h3>
+                </div>
+                <button type="button" class="planner-result__copy" id="copy-payload-btn">Copy JSON Payload</button>
+              </div>
+              <div class="planner-result__days" id="result-days"></div>
+              <details class="planner-result__payload-wrap">
+                <summary>Inspect Backend JSON Payload (POST /api/itineraries/mussoorie)</summary>
+                <pre class="planner-result__json" id="result-json"></pre>
+              </details>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12 · FOOTER -->
+  <footer class="footer" aria-labelledby="footer-wordmark">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__newsletter">
+          <p class="eyebrow">Seasonal Trail Notes</p>
+          <h2 class="footer__heading">Get Winter-Line alerts and new offbeat loops.</h2>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input type="email" id="newsletter-email" name="newsletter_email" placeholder="Enter your email" autocomplete="email" required aria-describedby="newsletter-msg">
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="newsletter-msg" id="newsletter-msg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="footer__cols">
+          <div class="footer__col">
+            <h3 class="footer__col-title">Explore</h3>
+            <ul>
+              <li><a href="#places-gallery">11 Places &amp; Gems</a></li>
+              <li><a href="#manifesto">Best Time to Visit</a></li>
+              <li><a href="#food-experiences">Food &amp; Cafes</a></li>
+              <li><a href="#zones">Zones &amp; Trails</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h3 class="footer__col-title">Plan</h3>
+            <ul>
+              <li><a href="#stays">Hotels &amp; Hostels</a></li>
+              <li><a href="#stays">Scooter Rentals</a></li>
+              <li><a href="#guides">Local Guides</a></li>
+              <li><a href="#plan">Trip Builder</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h3 class="footer__col-title">Mussoorie Info</h3>
+            <ul>
+              <li>Altitude: 2,005m (6,578 ft)</li>
+              <li>Nearest Rail: Dehradun (34 km)</li>
+              <li>Nearest Air: Jolly Grant (58 km)</li>
+              <li>Pilot Data: <code>data/mussoorie.json</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__wordmark" id="footer-wordmark" aria-label="Mussoorie">MUSSOORIE</p>
+        <div class="footer__legal">
+          <span>Roam Local · Mussoorie Pilot Module</span>
+          <span>Uttarakhand, India</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

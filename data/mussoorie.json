@@ -1,0 +1,695 @@
+{
+  "destination": {
+    "id": "mussoorie",
+    "name": "Mussoorie",
+    "subtitle": "Local Pilot",
+    "region": "Uttarakhand, India",
+    "country": "India",
+    "elevation_m": 2005,
+    "timezone": "Asia/Kolkata",
+    "utc_offset": "+05:30",
+    "tagline": "Explore like a local. Travel unhurried.",
+    "coordinates": {
+      "lat": 30.4598,
+      "lng": 78.0644
+    },
+    "currency": "INR",
+    "currency_symbol": "₹"
+  },
+  "zones": [
+    {
+      "zone_id": "mall-road",
+      "name": "Mall Road",
+      "coords": "30.45°N 78.08°E",
+      "elevation_m": 2005,
+      "summary": "Central promenade connecting Library Chowk and Kulri Bazaar"
+    },
+    {
+      "zone_id": "landour",
+      "name": "Landour",
+      "coords": "30.46°N 78.10°E",
+      "elevation_m": 2275,
+      "summary": "Quiet colonial cantonment above town with deodar forests and cafes"
+    },
+    {
+      "zone_id": "gun-hill",
+      "name": "Gun Hill",
+      "coords": "30.45°N 78.08°E",
+      "elevation_m": 2120,
+      "summary": "Second-highest peak above Mall Road reached by foot or ropeway"
+    },
+    {
+      "zone_id": "camels-back",
+      "name": "Camel's Back",
+      "coords": "30.45°N 78.08°E",
+      "elevation_m": 2010,
+      "summary": "Peaceful 3–4 km ridge loop curving past the camel-hump rock"
+    },
+    {
+      "zone_id": "george-everest",
+      "name": "George Everest",
+      "coords": "30.46°N 78.02°E",
+      "elevation_m": 2150,
+      "summary": "Historic 1832 surveyor estate and breezy ridge trek at Hathipaon"
+    },
+    {
+      "zone_id": "cloud-end",
+      "name": "Cloud End",
+      "coords": "30.47°N 78.02°E",
+      "elevation_m": 2100,
+      "summary": "Western oak-forest boundary overlooking Doon Valley and Yamuna basin"
+    },
+    {
+      "zone_id": "dalai-hills",
+      "name": "Dalai Hills",
+      "coords": "30.46°N 78.04°E",
+      "elevation_m": 2115,
+      "summary": "Happy Valley ridge known for Tibetan heritage, flags, and quiet pines"
+    },
+    {
+      "zone_id": "kempty-falls",
+      "name": "Kempty Falls",
+      "coords": "30.49°N 78.04°E",
+      "elevation_m": 1364,
+      "summary": "Multi-tier valley waterfall 20 km downhill on the Chakrata road"
+    },
+    {
+      "zone_id": "jharipani",
+      "name": "Jharipani",
+      "coords": "30.42°N 78.08°E",
+      "elevation_m": 1650,
+      "summary": "Uncrowded southern hillside enclave along the old Dehradun bridle path"
+    },
+    {
+      "zone_id": "dhanaulti",
+      "name": "Dhanaulti",
+      "coords": "30.43°N 78.24°E",
+      "elevation_m": 2286,
+      "summary": "High-altitude deodar ridge ~2.5 hours east toward Tehri Garhwal"
+    }
+  ],
+  "ticker_zones": [
+    "landour",
+    "mall-road",
+    "cloud-end",
+    "george-everest",
+    "kempty-falls",
+    "dhanaulti"
+  ],
+  "seasons": [
+    {
+      "id": "spring-summer",
+      "label": "Spring & Summer · Mar–Jun",
+      "short_label": "Spring & Summer",
+      "months": [3, 4, 5, 6],
+      "weather": "15°C – 28°C · Clear sunny mornings, crisp evening breeze",
+      "crowd_level": "High (Peak May–Jun)",
+      "best_activities": [
+        "Early-morning Kempty Falls before 09:00",
+        "Shaded deodar walks through Landour & Cloud End",
+        "Golden-hour stroll along Camel's Back Road",
+        "Full-day scooter ride to Dhanaulti pine ridges"
+      ],
+      "local_tip": "Avoid driving onto Mall Road after 11:00 in May–June; rent a two-wheeler or walk up to Landour via Picture Palace early in the morning.",
+      "featured_place_ids": ["kempty-falls", "landour", "cloud-end", "dhanaulti"]
+    },
+    {
+      "id": "monsoon",
+      "label": "Monsoon · Jul–Sep",
+      "short_label": "Monsoon",
+      "months": [7, 8, 9],
+      "weather": "14°C – 22°C · Rolling mist, dramatic showers, lush emerald ridges",
+      "crowd_level": "Low · Quietest stays & open cafes",
+      "best_activities": [
+        "Slow cafe mornings at Char Dukan & Landour Bakehouse",
+        "Watching Jharipani Falls in full flow from safe ledges",
+        "Steaming Garhwali thalis & Tibetan thukpa on misty evenings",
+        "Heritage church walks & quiet library-side reading"
+      ],
+      "local_tip": "Keep morning plans flexible for mist shifts, wear grippy footwear on steep wet paths, and check highway advisories before long rides.",
+      "featured_place_ids": ["jharipani", "cloud-end", "heritage-churches", "mall-road"]
+    },
+    {
+      "id": "autumn-winter",
+      "label": "Autumn & Winter · Oct–Feb",
+      "short_label": "Autumn & Winter",
+      "months": [10, 11, 12, 1, 2],
+      "weather": "1°C – 16°C · Razor-sharp visibility, frosty mornings, rare Jan snow",
+      "crowd_level": "Moderate (Busy Dec 24–Jan 2)",
+      "best_activities": [
+        "Witnessing the rare Winter-Line sunset horizon from Camel's Back & Landour (~17:30)",
+        "Clear snow-capped Garhwal Himalayan views from George Everest Peak",
+        "Hot chocolate & freshly baked pies in Landour",
+        "Quiet afternoon hikes to Dalai Hills & Happy Valley"
+      ],
+      "local_tip": "Reach Landour or Camel's Back by 16:45 between November and January to catch the crimson-amber Winter-Line illusion before dusk drops.",
+      "featured_place_ids": ["landour", "george-everest", "dalai-hills", "camels-back"]
+    }
+  ],
+  "places": [
+    {
+      "place_id": "mall-road",
+      "index": "01",
+      "name": "Mall Road",
+      "zone_id": "mall-road",
+      "categories": ["famous"],
+      "is_hidden_gem": false,
+      "image": "assets/images/place-mall-road.webp",
+      "alt": "Evening promenade along Mall Road ridge in Mussoorie",
+      "description": "Bustling 2 km ridge linking Library Chowk and Kulri Bazaar with colonial facades, bookshops, cycle rickshaws, golf carts, and hillside cafes.",
+      "best_time": "Evening",
+      "duration_hours": 2.5,
+      "tip": "Walk the full stretch after 17:00 when private cars are restricted; stop at Library end for Doon Valley twilight.",
+      "tags": ["Promenade", "Cafes", "Shopping"]
+    },
+    {
+      "place_id": "landour",
+      "index": "02",
+      "name": "Landour",
+      "zone_id": "landour",
+      "categories": ["famous"],
+      "is_hidden_gem": false,
+      "image": "assets/images/place-landour.webp",
+      "alt": "Deodar-lined colonial lane in Landour near Char Dukan",
+      "description": "Quiet colonial hamlet perched above town; home to Char Dukan, Sister Bazaar, Landour Clock Tower, and cedar-shaded heritage trails.",
+      "best_time": "Morning–Afternoon",
+      "duration_hours": 4,
+      "tip": "Complete the 4 km Chakkar loop on foot from Char Dukan through Sister Bazaar without rushing.",
+      "tags": ["Colonial", "Cafes", "Walk"]
+    },
+    {
+      "place_id": "gun-hill",
+      "index": "03",
+      "name": "Gun Hill",
+      "zone_id": "gun-hill",
+      "categories": ["famous"],
+      "is_hidden_gem": false,
+      "image": "assets/images/place-gun-hill.webp",
+      "alt": "Gun Hill cable car ropeway overlooking Doon Valley",
+      "description": "Second-highest peak above Mall Road with a quick ropeway ride from Jhula Ghar, 360° Doon Valley vistas, and classic Garhwali attire photo stalls.",
+      "best_time": "Late Afternoon",
+      "duration_hours": 1.5,
+      "tip": "Take the ropeway up for golden hour and walk the paved 20-minute downhill path back to Mall Road.",
+      "tags": ["Ropeway", "360° View", "Heritage"]
+    },
+    {
+      "place_id": "camels-back",
+      "index": "04",
+      "name": "Camel's Back Road",
+      "zone_id": "camels-back",
+      "categories": ["famous"],
+      "is_hidden_gem": false,
+      "image": "assets/images/place-camels-back.webp",
+      "alt": "Peaceful sunset walk on Camel's Back Road",
+      "description": "Peaceful 3–4 km loop between Library and Kulri named after the natural camel-hump rock formation along the western ridge.",
+      "best_time": "Morning / Sunset",
+      "duration_hours": 1.5,
+      "tip": "Notice the 19th-century cemetery gate midway and pause at Hawa Ghar bench as Doon Valley lights flicker on.",
+      "tags": ["Walk", "Sunset", "Quiet"]
+    },
+    {
+      "place_id": "george-everest",
+      "index": "05",
+      "name": "George Everest's House & Peak",
+      "zone_id": "george-everest",
+      "categories": ["famous"],
+      "is_hidden_gem": false,
+      "image": "assets/images/place-george-everest.webp",
+      "alt": "Historic Park Estate and ridge trail at George Everest Peak",
+      "description": "1832 historic surveyor estate (Park Estate) paired with a breezy ridge hike opening onto the Aglar River valley and snow ranges.",
+      "best_time": "Morning / Late Afternoon",
+      "duration_hours": 2.5,
+      "tip": "Rent a scooter to the Park Estate gate, then hike the grassy ridge crest for unobstructed 270° valley views.",
+      "tags": ["Heritage", "Light Trek", "Ridge"]
+    },
+    {
+      "place_id": "kempty-falls",
+      "index": "06",
+      "name": "Kempty Falls",
+      "zone_id": "kempty-falls",
+      "categories": ["famous", "waterfalls"],
+      "is_hidden_gem": false,
+      "image": "assets/images/place-kempty-falls.webp",
+      "alt": "Multi-level mountain cascade at Kempty Falls",
+      "description": "Iconic ~40 ft multi-level waterfall about 20 km (~45 min drive) downhill, featuring a steep ropeway and valley picnic pools.",
+      "best_time": "Early Morning",
+      "duration_hours": 2.5,
+      "tip": "Go early morning (before 09:00) to beat weekend traffic and crowds; bring quick-dry footwear.",
+      "tags": ["Waterfall", "Ropeway", "Picnic"]
+    },
+    {
+      "place_id": "dalai-hills",
+      "index": "07",
+      "name": "Dalai Hills & Happy Valley",
+      "zone_id": "dalai-hills",
+      "categories": ["hidden"],
+      "is_hidden_gem": true,
+      "image": "assets/images/place-dalai-hills.webp",
+      "alt": "Prayer flags fluttering over pine ridge at Dalai Hills",
+      "description": "Serene Tibetan enclave with fluttering prayer flags, Shedup Choephelling Monastery (est. 1964), and a short wooded ridge trail.",
+      "best_time": "Morning / Late Afternoon",
+      "duration_hours": 2,
+      "tip": "Start at Shedup Choephelling Monastery in Happy Valley and follow the 400 m forest path up to the Buddha statue ridge.",
+      "tags": ["Hidden Gem", "Monastery", "Ridge Walk"]
+    },
+    {
+      "place_id": "cloud-end",
+      "index": "08",
+      "name": "Cloud End (Cloud's End)",
+      "zone_id": "cloud-end",
+      "categories": ["hidden"],
+      "is_hidden_gem": true,
+      "image": "assets/images/place-cloud-end.webp",
+      "alt": "Dense oak forest viewpoint at Cloud End western boundary",
+      "description": "8 km west of Library Chowk where dense oak and deodar forest meets sheer Doon Valley drop-offs and crisp silence.",
+      "best_time": "Morning",
+      "duration_hours": 2,
+      "tip": "Search \"Cloud End Viewpoint Original\" on maps so you don't stop early at private resort turnoffs.",
+      "tags": ["Hidden Gem", "Oak Forest", "Viewpoint"]
+    },
+    {
+      "place_id": "jharipani",
+      "index": "09",
+      "name": "Jharipani Falls",
+      "zone_id": "jharipani",
+      "categories": ["hidden", "waterfalls"],
+      "is_hidden_gem": true,
+      "image": "assets/images/place-jharipani.webp",
+      "alt": "Quiet mossy cascade at Jharipani Falls below Mussoorie",
+      "description": "Quiet, uncrowded waterfall ~9 km south along the old Dehradun route, reached via a brief terraced trail through Oakgrove slopes.",
+      "best_time": "Morning",
+      "duration_hours": 1.5,
+      "tip": "Ideal calm alternative to Kempty Falls; carry water and watch for mossy stones after rains.",
+      "tags": ["Hidden Gem", "Waterfall", "Short Trail"]
+    },
+    {
+      "place_id": "heritage-churches",
+      "index": "10",
+      "name": "Heritage Churches",
+      "zone_id": "landour",
+      "categories": ["hidden"],
+      "is_hidden_gem": true,
+      "image": "assets/images/place-churches.webp",
+      "alt": "Stone facade of St. Paul's Church framed by Landour deodars",
+      "description": "Trio of 19th-century sanctuaries—Christ Church (1836, oldest in the Himalayas), Central Methodist Church, and St. Paul's Church in Landour.",
+      "best_time": "Morning / Afternoon",
+      "duration_hours": 1,
+      "tip": "Combine St. Paul's at Char Dukan with Christ Church near Library Chowk for a quiet architectural thread.",
+      "tags": ["Hidden Gem", "Architecture", "1830s"]
+    },
+    {
+      "place_id": "dhanaulti",
+      "index": "11",
+      "name": "Dhanaulti",
+      "zone_id": "dhanaulti",
+      "categories": ["nearby"],
+      "is_hidden_gem": false,
+      "image": "assets/images/place-dhanaulti.webp",
+      "alt": "Winding pine-bordered mountain highway toward Dhanaulti",
+      "description": "High-altitude pine retreat ~2.5 hours east through winding mountain valleys, eco-parks, potato terraces, and deep cedar silence.",
+      "best_time": "Full Day",
+      "duration_hours": 7,
+      "tip": "Leave by 08:30 on a rented scooter or cab with layers; stop at Suwakholi tea stalls for valley views.",
+      "tags": ["Nearby Excursion", "Pine Forests", "Scenic Ride"]
+    }
+  ],
+  "stays_and_mobility": [
+    {
+      "code": "S.01",
+      "id": "stay-hotels",
+      "category": "Stays",
+      "title": "Budget & Mid-Range Hotels",
+      "zone_id": "mall-road",
+      "price_band": "Mall Road · ₹1,500–₹3,000/night",
+      "image": "assets/images/stay-hotels.webp",
+      "alt": "Sunlit heritage and hillside hotel room overlooking Mussoorie ridge",
+      "summary": "Walkable ridge bases near Picture Palace, Kulri, and Library Chowk so you can step straight onto Mall Road without evening cab hassles.",
+      "highlights": [
+        "Hotel Pavilion",
+        "Hotel Mayur",
+        "Hotel Hill Queen",
+        "Hotel Silver Rock",
+        "Hotel Padmini Niwas",
+        "Hotel Honeymoon Inn",
+        "Mango Tree Courtyard",
+        "Crystal Palace",
+        "Hotel Phoenix",
+        "Himalayan Club",
+        "Hotel Paradise Mansion",
+        "Shiva Continental",
+        "Savoy Residency",
+        "Hotel Skylark"
+      ],
+      "tip": "Book directly or check off-peak weekday rates for rooms with south-facing Doon Valley balconies."
+    },
+    {
+      "code": "S.02",
+      "id": "stay-hostels",
+      "category": "Community Stays",
+      "title": "Backpacker Hostels & Homestays",
+      "zone_id": "landour",
+      "price_band": "₹550–₹2,200/night · Verified Partner Slot",
+      "image": "assets/images/stay-hostels.webp",
+      "alt": "Warm wooden hostel common room and homestay lounge in the hills",
+      "summary": "Social dorms and private rooms for solo travelers and small groups, paired with curated local homestays in quieter hillsides.",
+      "highlights": [
+        "goStops Mussoorie",
+        "The Hosteller",
+        "Shalom Backpackers",
+        "Zostel Mussoorie",
+        "Verified Homestays Partner Slot — Landour",
+        "Verified Homestays Partner Slot — Happy Valley",
+        "Verified Homestays Partner Slot — Jharipani"
+      ],
+      "tip": "Hostels near Library Chowk and Picture Palace make early-morning scooter pickups and Landour hikes effortless."
+    },
+    {
+      "code": "S.03",
+      "id": "mobility-scooter",
+      "category": "Local Mobility",
+      "title": "Scooter Rentals & Local Mobility",
+      "zone_id": "cloud-end",
+      "price_band": "₹500–₹800/day (Scooter) · Walk & Rickshaw",
+      "image": "assets/images/mobility-scooter.webp",
+      "alt": "Scooter parked along a winding pine-lined mountain road",
+      "summary": "Two-wheelers are the smartest way to climb steep Landour lanes and reach Cloud End, Jharipani, or Dhanaulti without traffic bottlenecks.",
+      "highlights": [
+        "Scooter & bike rentals near Library Chowk & Picture Palace",
+        "Pedestrian walking & bridle trails (Landour, Camel's Back, Dalai Hills)",
+        "Mall Road cycle rickshaws & eco-friendly golf carts",
+        "Local union taxis for full-day family or group excursions"
+      ],
+      "tip": "Carry a physical driving licence, inspect brakes before heading to steep Landour climbs, and top up fuel in town before riding to Dhanaulti."
+    },
+    {
+      "code": "S.04",
+      "id": "transit-highway",
+      "category": "Arrival",
+      "title": "How to Reach Mussoorie",
+      "zone_id": "jharipani",
+      "price_band": "Air · Rail · Road via Dehradun",
+      "image": "assets/images/transit-highway.webp",
+      "alt": "Curving Dehradun to Mussoorie mountain highway climbing through pines",
+      "summary": "Every route converges at Dehradun before ascending 34 km of forested switchbacks into the Garhwal hills.",
+      "highlights": [
+        "Air: Jolly Grant Airport, Dehradun (~55–60 km, ~2 hr cab/taxi transfer)",
+        "Train: Dehradun Railway Station (~30–35 km, shared taxis & buses right outside)",
+        "Road: Dehradun–Mussoorie Highway (state buses, Volvo coaches, private cabs from Delhi/North India)"
+      ],
+      "tip": "Morning ascents from Dehradun before 09:30 skip weekend choke points near King Craig and Library Chowk."
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp-garhwali-thali",
+      "index": "01",
+      "title": "Authentic Garhwali Thali",
+      "subtitle": "Regional Heritage Plate",
+      "zone_id": "mall-road",
+      "place_id": "mall-road",
+      "image": "assets/images/exp-garhwali-thali.webp",
+      "aspect": "4 / 5",
+      "width": 800,
+      "height": 1000,
+      "alt": "Brass plate of authentic Garhwali Thali with pahadi greens and lentil curries",
+      "description": "Traditional Uttarakhand platter featuring kafuli, phaanku, chainsoo, jhangora ki kheer, and warm mandua rotis at local Mall Road eateries."
+    },
+    {
+      "id": "exp-landour-bakehouse",
+      "index": "02",
+      "title": "Landour Bakehouse",
+      "subtitle": "Sister Bazaar, Landour",
+      "zone_id": "landour",
+      "place_id": "landour",
+      "image": "assets/images/exp-landour-bakehouse.webp",
+      "aspect": "1 / 1",
+      "width": 800,
+      "height": 800,
+      "alt": "Artisan pastries and sourdough bakes at Landour Bakehouse",
+      "description": "Fresh cinnamon rolls, ginger-lemon cakes, and vintage colonial-era recipes served beside tall deodar-framed windows in Sister Bazaar."
+    },
+    {
+      "id": "exp-cafe-ivy",
+      "index": "03",
+      "title": "Cafe Ivy",
+      "subtitle": "Char Dukan, Landour",
+      "zone_id": "landour",
+      "place_id": "landour",
+      "image": "assets/images/exp-cafe-ivy.webp",
+      "aspect": "3 / 4",
+      "width": 750,
+      "height": 1000,
+      "alt": "Steaming coffee and hillside terrace seating at Cafe Ivy in Char Dukan",
+      "description": "Pour-over coffee, wood-fired pizzas, and herb pastas perched above the quiet Char Dukan clearing under pine shade."
+    },
+    {
+      "id": "exp-chic-chocolate",
+      "index": "04",
+      "title": "The Chic Chocolate",
+      "subtitle": "Mall Road Classic",
+      "zone_id": "mall-road",
+      "place_id": "mall-road",
+      "image": "assets/images/exp-chic-chocolate.webp",
+      "aspect": "4 / 3",
+      "width": 1000,
+      "height": 750,
+      "alt": "Homemade chocolates and warm waffles at The Chic Chocolate on Mall Road",
+      "description": "Iconic Mall Road institution celebrated for hand-tempered fudge, roasted almond chocolates, shakes, and crisp European waffles."
+    },
+    {
+      "id": "exp-tibetan-momos",
+      "index": "05",
+      "title": "Kalsang Friends Corner & Doma's Café",
+      "subtitle": "Mall Road & Landour",
+      "zone_id": "mall-road",
+      "place_id": "mall-road",
+      "image": "assets/images/exp-tibetan-momos.webp",
+      "aspect": "4 / 5",
+      "width": 800,
+      "height": 1000,
+      "alt": "Steaming Tibetan momos and hearty thukpa bowls in Mussoorie",
+      "description": "Steaming Tibetan momos, hand-pulled thukpa, devil's momos, and bright Asian comfort plates at two beloved local dining rooms."
+    },
+    {
+      "id": "exp-lovely-omelette",
+      "index": "06",
+      "title": "Lovely Omelette Centre",
+      "subtitle": "Mall Road Landmark",
+      "zone_id": "mall-road",
+      "place_id": "mall-road",
+      "image": "assets/images/exp-lovely-omelette.webp",
+      "aspect": "1 / 1",
+      "width": 800,
+      "height": 800,
+      "alt": "Spiced cheese omelette and toasted bread at Lovely Omelette Centre",
+      "description": "Legendary hole-in-the-wall Mall Road breakfast counter serving buttery cheese omelettes and spiced masala toast for generations."
+    },
+    {
+      "id": "exp-rokeby-cafes",
+      "index": "07",
+      "title": "Little Llama, Emily's at Rokeby, Urban Turban & The Tavern",
+      "subtitle": "Curated Dining Picks",
+      "zone_id": "landour",
+      "place_id": "landour",
+      "image": "assets/images/exp-rokeby-cafes.webp",
+      "aspect": "3 / 4",
+      "width": 750,
+      "height": 1000,
+      "alt": "Warm stone-and-timber heritage dining interior at Rokeby in Landour",
+      "description": "From Little Llama's valley-view burgers and Urban Turban's North Indian platters to stone-walled heritage suppers at Emily's and The Tavern."
+    },
+    {
+      "id": "exp-dhanaulti-ride",
+      "index": "08",
+      "title": "Signature Adventures",
+      "subtitle": "Ropeway · Ridge Trek · Dhanaulti Ride",
+      "zone_id": "dhanaulti",
+      "place_id": "dhanaulti",
+      "image": "assets/images/exp-dhanaulti-ride.webp",
+      "aspect": "4 / 3",
+      "width": 1000,
+      "height": 750,
+      "alt": "Golden-hour scooter ride along the Mussoorie to Dhanaulti pine ridge",
+      "description": "Float up the Gun Hill Ropeway, hike the breezy George Everest Peak ridge, and ride 2.5 hours along cedar crests to Dhanaulti."
+    }
+  ],
+  "guides": [
+    {
+      "id": "independent",
+      "tab_num": "01",
+      "tab_label": "Explore Independently",
+      "title": "Self-Guided Routes & Local Timing",
+      "stamp": "SELF-GUIDED · 2005M",
+      "zone_id": "mall-road",
+      "place_ids": ["mall-road", "camels-back", "landour", "cloud-end"],
+      "image": "assets/images/guide-independent.webp",
+      "alt": "Solo traveler with printed pocket map and journal overlooking pine valley",
+      "summary": "Designed for confident wanderers: move on your own clock using two-wheelers, quiet pedestrian loops, and offline-ready timing windows.",
+      "highlights": [
+        "Beat crowds by hitting Kempty or Cloud End before 09:00",
+        "Park at Picture Palace or Library and walk Mall Road & Camel's Back",
+        "Save offline pins for Cloud End Viewpoint Original and Jharipani trail"
+      ],
+      "daily_fee_inr": 0
+    },
+    {
+      "id": "heritage",
+      "tab_num": "02",
+      "tab_label": "Landour & Colonial Heritage Guide",
+      "title": "Char Dukan, St. Paul's & Landour Walk",
+      "stamp": "HERITAGE · EST. 1823",
+      "zone_id": "landour",
+      "place_ids": ["landour", "heritage-churches", "george-everest"],
+      "image": "assets/images/guide-heritage.webp",
+      "alt": "Misty colonial stone lane beneath towering deodar trees in Landour",
+      "summary": "Walk the 19th-century cantonment lanes with a local storyteller unpacking St. Paul's Church, Sister Bazaar, Ruskin Bond's haunts, and surveyor history.",
+      "highlights": [
+        "3.5-hour slow heritage loop from Clock Tower through Sister Bazaar",
+        "Stories behind St. Paul's Church (1840) & Christ Church (1836)",
+        "Private terrace access tips & Winter-Line photography angles"
+      ],
+      "daily_fee_inr": 1200
+    },
+    {
+      "id": "offbeat",
+      "tab_num": "03",
+      "tab_label": "Hidden Gems & Waterfall Trail Guide",
+      "title": "Cloud End, Dalai Hills & Quiet Cascades",
+      "stamp": "OFFBEAT · FOREST TRAIL",
+      "zone_id": "cloud-end",
+      "place_ids": ["cloud-end", "dalai-hills", "jharipani"],
+      "image": "assets/images/guide-offbeat.webp",
+      "alt": "Sunlit mountain forest trail winding toward a quiet waterfall",
+      "summary": "Step off the tourist circuit with a local trail companion linking old Dehradun bridle paths, monastery ridges, and lesser-known forest clearings.",
+      "highlights": [
+        "Safe trailhead navigation to Jharipani Falls",
+        "Quiet morning walk from Happy Valley to Dalai Hills Monastery",
+        "Oak-forest ridge loop around Cloud End & Park Estate"
+      ],
+      "daily_fee_inr": 1400
+    },
+    {
+      "id": "culinary",
+      "tab_num": "04",
+      "tab_label": "Garhwali Food & Cafe Trail Guide",
+      "title": "Mall Road Classics to Landour Bakeries",
+      "stamp": "CULINARY · PAHADI KITCHEN",
+      "zone_id": "mall-road",
+      "place_ids": ["mall-road", "landour", "camels-back"],
+      "image": "assets/images/guide-culinary.webp",
+      "alt": "Traditional mountain kitchen counter and freshly brewed hillside tea",
+      "summary": "Taste Mussoorie through family-run counters—from morning omelettes and Garhwali seasonal greens to Tibetan momos and wood-fired Landour bakes.",
+      "highlights": [
+        "Curated tasting route: Lovely Omelette, Chic Chocolate & Kalsang",
+        "Sit-down Garhwali thali introduction with local grain stories",
+        "Afternoon coffee & pastry pairing at Char Dukan and Sister Bazaar"
+      ],
+      "daily_fee_inr": 1100
+    }
+  ],
+  "traveler_notes": [
+    {
+      "note": "Reached Kempty at 7:45 AM on a rented Activa—had the upper pool almost to ourselves before the first tour buses rolled in.",
+      "author": "Aarav M.",
+      "tag": "Solo Scooter Trip · April",
+      "zone_id": "kempty-falls"
+    },
+    {
+      "note": "Walking the Landour Chakkar loop from Char Dukan past St. Paul's Church felt like stepping into another century—zero traffic noise.",
+      "author": "Meera K.",
+      "tag": "Heritage Walk · November",
+      "zone_id": "landour"
+    },
+    {
+      "note": "Dalai Hills in late afternoon had Tibetan prayer flags snapping in the breeze and a completely silent view over Happy Valley.",
+      "author": "Rohan & Rhea",
+      "tag": "Offbeat Trail · October",
+      "zone_id": "dalai-hills"
+    },
+    {
+      "note": "Skipped expensive cabs and stayed near Library Chowk—walked Camel's Back at dusk and ate Garhwali thali right on Mall Road.",
+      "author": "Siddharth P.",
+      "tag": "Budget Stay · March",
+      "zone_id": "mall-road"
+    },
+    {
+      "note": "The 2.5-hour ride out to Dhanaulti through Suwakholi pines was the highlight of our 3-day Mussoorie loop.",
+      "author": "Ananya V.",
+      "tag": "Dhanaulti Ride · December",
+      "zone_id": "dhanaulti"
+    },
+    {
+      "note": "Search 'Cloud End Viewpoint Original' before leaving town—the oak trail beyond the gate has the crispest valley drop.",
+      "author": "Kabir S.",
+      "tag": "Local Tip · February",
+      "zone_id": "cloud-end"
+    }
+  ],
+  "planner_config": {
+    "styles": [
+      {
+        "id": "classic",
+        "label": "Classic Mussoorie & Landour",
+        "short_title": "Classic Ridge & Landour",
+        "image": "assets/images/planner-default.webp",
+        "alt": "Morning mist rolling across Mussoorie valley ridges",
+        "place_ids": ["mall-road", "landour", "gun-hill", "camels-back", "george-everest", "kempty-falls"]
+      },
+      {
+        "id": "offbeat",
+        "label": "Offbeat & Hidden Gems",
+        "short_title": "Hidden Trails & Waterfalls",
+        "image": "assets/images/place-cloud-end.webp",
+        "alt": "Quiet oak forest viewpoint at Cloud End",
+        "place_ids": ["cloud-end", "dalai-hills", "jharipani", "heritage-churches", "camels-back", "landour"]
+      },
+      {
+        "id": "adventure",
+        "label": "Adventure & Dhanaulti Ride",
+        "short_title": "Ridge Treks & Dhanaulti",
+        "image": "assets/images/place-dhanaulti.webp",
+        "alt": "Pine ridge road stretching toward Dhanaulti",
+        "place_ids": ["george-everest", "dhanaulti", "gun-hill", "cloud-end", "kempty-falls"]
+      },
+      {
+        "id": "food",
+        "label": "Food & Slow Travel",
+        "short_title": "Garhwali & Cafe Trail",
+        "image": "assets/images/exp-landour-bakehouse.webp",
+        "alt": "Warm pastries and coffee in Landour",
+        "place_ids": ["mall-road", "landour", "camels-back", "heritage-churches", "dalai-hills"]
+      },
+      {
+        "id": "custom",
+        "label": "Custom Mix",
+        "short_title": "Balanced Local Mix",
+        "image": "assets/images/place-landour.webp",
+        "alt": "Colonial pine lanes and ridge views in Landour",
+        "place_ids": ["mall-road", "landour", "george-everest", "dalai-hills", "jharipani", "cloud-end", "dhanaulti"]
+      }
+    ],
+    "budgets": [
+      {
+        "id": "backpacker",
+        "label": "Backpacker Hostel",
+        "per_person_per_day_inr": 1400,
+        "stay_ref_id": "stay-hostels",
+        "stay_note": "Hostel dorms (goStops, The Hosteller, Shalom, Zostel) + scooter rental + local street & cafe eats"
+      },
+      {
+        "id": "budget",
+        "label": "Budget Hotel (₹1.5k–3k/night)",
+        "per_person_per_day_inr": 2400,
+        "stay_ref_id": "stay-hotels",
+        "stay_note": "Mall Road hotel (₹1,500–₹3,000/night shared) + scooter/rickshaw + Garhwali thalis & cafe stops"
+      },
+      {
+        "id": "midrange",
+        "label": "Mid-Range Comfort",
+        "per_person_per_day_inr": 4200,
+        "stay_ref_id": "stay-hotels",
+        "stay_note": "Heritage/ridge hotel or verified Landour homestay + dedicated cab/scooter + curated dining at Rokeby & Landour"
+      }
+    ]
+  }
+}
