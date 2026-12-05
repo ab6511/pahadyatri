@@ -158,6 +158,12 @@
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const prefersReducedMotion = () =>
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobileViewport = () =>
+    window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+  const isTabletOrMobile = () =>
+    window.matchMedia && window.matchMedia('(max-width: 980px)').matches;
+  const isFinePointer = () =>
+    window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   function hasMotionLibs() {
     return Boolean(
@@ -409,6 +415,15 @@
 
     gsap.set(track, { x: 0 });
     gsap.set(visibleCards, { y: 0, rotation: 0 });
+    visibleCards.forEach((card) => {
+      const img = card.querySelector('.place-card__media img');
+      if (img) gsap.set(img, { clearProps: 'transform' });
+    });
+
+    if (isMobileViewport()) {
+      viewport.scrollLeft = 0;
+      return;
+    }
 
     if (!motionActive) return;
 
@@ -1268,10 +1283,19 @@
 
     rebuildPlacesScrollTrigger();
 
-    // Velocity-driven vertical wave + subtle tilt on visible cards
+    // Native horizontal swipe counter sync on mobile viewports
+    viewport.addEventListener('scroll', () => {
+      if (!isMobileViewport()) return;
+      const maxScrollLeft = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
+      const visibleCount = track.querySelectorAll('.place-card:not(.is-hidden)').length;
+      const progress = Math.min(1, Math.max(0, viewport.scrollLeft / maxScrollLeft));
+      updatePlacesCounter(progress, visibleCount);
+    }, { passive: true });
+
+    // Velocity-driven vertical wave + subtle tilt on visible cards (desktop only)
     const getVelocity = () => (lenis ? lenis.velocity : 0);
     gsap.ticker.add(() => {
-      if (!motionActive) return;
+      if (!motionActive || isMobileViewport()) return;
       const v = Math.max(-24, Math.min(24, getVelocity()));
       const cards = track.querySelectorAll('.place-card:not(.is-hidden)');
       cards.forEach((card, idx) => {
@@ -1287,13 +1311,14 @@
       }
     });
 
-    // Pointer drag-to-scroll via Observer + Lenis
-    if (window.Observer) {
+    // Pointer drag-to-scroll via Observer + Lenis (fine pointer desktop only)
+    if (window.Observer && isFinePointer()) {
       window.Observer.create({
         target: viewport,
         type: 'pointer',
         dragMinimum: 4,
         onDrag: (self) => {
+          if (isMobileViewport()) return;
           if (lenis) {
             lenis.scrollTo(window.scrollY - self.deltaX * 1.45, { immediate: true });
           } else {
@@ -1305,6 +1330,7 @@
   }
 
   function setupZoom() {
+    if (isMobileViewport()) return;
     const section = document.getElementById('arrive');
     const stage = section?.querySelector('.zoom__stage');
     const win = section?.querySelector('.zoom__window');
@@ -1335,6 +1361,7 @@
   }
 
   function setupRetreats() {
+    if (isTabletOrMobile()) return;
     const cards = Array.from(document.querySelectorAll('.retreat'));
     cards.forEach((card, idx) => {
       const next = cards[idx + 1];
@@ -1425,7 +1452,7 @@
     const stampEl = document.getElementById('guide-stamp');
     if (!section || !letters) return;
 
-    if (tiltEl) {
+    if (tiltEl && isFinePointer()) {
       const rx = gsap.quickTo(tiltEl, 'rotationX', { duration: 0.45, ease: 'power3.out' });
       const ry = gsap.quickTo(tiltEl, 'rotationY', { duration: 0.45, ease: 'power3.out' });
       tiltEl.addEventListener('pointermove', (e) => {
@@ -1476,7 +1503,7 @@
 
   function setupBooking() {
     const sendBtn = document.getElementById('btn-send');
-    if (!sendBtn) return;
+    if (!sendBtn || !isFinePointer()) return;
     const qx = gsap.quickTo(sendBtn, 'x', { duration: 0.35, ease: 'power3.out' });
     const qy = gsap.quickTo(sendBtn, 'y', { duration: 0.35, ease: 'power3.out' });
 

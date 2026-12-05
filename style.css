@@ -2120,14 +2120,25 @@ html.is-static .zoom__window {
 
   .nav__toggle {
     display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .nav__bar {
-    grid-template-columns: auto 1fr auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
 
-  .nav__brand {
-    justify-self: start;
+  .menu {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menu__inner {
+    height: auto;
+    min-height: 100dvh;
+    gap: 2rem;
   }
 
   .manifesto__grid,
@@ -2139,8 +2150,31 @@ html.is-static .zoom__window {
     grid-template-columns: 1fr;
   }
 
+  /* Disable sticky overlap when cards stack vertically taller than viewport */
+  .retreat {
+    position: static;
+  }
+
+  .retreat__inner {
+    padding: clamp(1.25rem, 4vw, 2rem);
+  }
+
+  .retreat__media {
+    order: -1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .postcard__media {
+    aspect-ratio: 16 / 10;
+  }
+
   .bv {
     position: static;
+  }
+
+  .bv__media {
+    aspect-ratio: 16 / 9;
+    max-height: 200px;
   }
 
   .exp-card--a,
@@ -2156,15 +2190,171 @@ html.is-static .zoom__window {
   }
 }
 
+@media (max-width: 768px) {
+  :root {
+    --nav-h: 4.25rem;
+    --section-y: clamp(3.75rem, 11vw, 6rem);
+  }
+
+  .journeys__sticky {
+    min-height: auto;
+    padding-block: clamp(3.5rem, 9vw, 4.75rem) clamp(2rem, 6vw, 3rem);
+  }
+
+  .journeys__viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 1rem;
+    cursor: auto;
+  }
+
+  .journeys__viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .journeys__wave {
+    display: none;
+  }
+
+  .place-card {
+    flex: 0 0 80vw;
+    max-width: 320px;
+    scroll-snap-align: start;
+  }
+
+  .place-card__media {
+    aspect-ratio: 4 / 3;
+    max-height: none;
+  }
+
+  /* Clean vertical flow for Zoom section on mobile phones */
+  .zoom__stage {
+    min-height: auto;
+    padding-block: var(--section-y);
+    gap: 1.25rem;
+  }
+
+  .zoom__sides,
+  .zoom__window,
+  .zoom__reveal {
+    grid-area: auto;
+  }
+
+  .zoom__sides {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.35rem;
+  }
+
+  .zoom__window {
+    width: calc(100% - (var(--gutter) * 2));
+    max-width: 560px;
+    min-width: 0;
+    margin-inline: var(--gutter);
+  }
+
+  .zoom__reveal {
+    margin-inline: var(--gutter);
+    width: calc(100% - (var(--gutter) * 2));
+  }
+
+  /* Prevent iOS Safari auto-zoom on form controls & enforce 44px touch targets */
+  input,
+  select,
+  textarea,
+  .field__input,
+  .newsletter-form input {
+    font-size: 16px;
+  }
+
+  .season-tab,
+  .filter-pill,
+  .seg span,
+  .stepper__btn,
+  .letters__tab,
+  .btn-send,
+  .pill-btn,
+  .lightbox__close,
+  .menu__close,
+  .planner-result__copy {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  .seg span {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
 @media (max-width: 640px) {
   .nav__cta {
     display: none;
   }
 
+  .nav__badge {
+    font-size: 0.5625rem;
+    padding: 0.14rem 0.4rem;
+  }
+
+  .hero__content {
+    padding-top: calc(var(--nav-h) + 1rem);
+    padding-bottom: 1.75rem;
+    gap: 1.25rem;
+  }
+
+  .hero__ticker {
+    max-width: 100%;
+    flex-wrap: wrap;
+    font-size: 0.65rem;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .hero__headline-wrap {
+    padding-block: 1rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2.35rem, 11vw, 3.6rem);
+  }
+
+  .hero__actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .manifesto__visuals {
+    padding-bottom: 2.5rem;
+  }
+
+  .mf__pic--main {
+    width: 90%;
+  }
+
+  .mf__pic--small {
+    width: 46%;
+    border-width: 4px;
+  }
+
+  .mf__pill {
+    top: 0.75rem;
+    font-size: 0.65rem;
+    padding: 0.45rem 0.85rem;
+  }
+
   .season-panel__meta,
   .field-row,
-  .footer__cols {
+  .footer__cols,
+  .bv__metrics {
     grid-template-columns: 1fr;
+  }
+
+  .bv__icons {
+    justify-content: flex-start;
+    max-width: none;
   }
 
   .exp-grid {
@@ -2182,10 +2372,20 @@ html.is-static .zoom__window {
     grid-column: 1 / -1;
   }
 
-  .zoom__sides {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+  .lightbox__stage {
+    max-height: 52dvh;
+  }
+
+  .lightbox__stage .exp-card__media {
+    max-height: 52dvh;
+  }
+
+  .review-card {
+    flex: 0 0 min(82vw, 330px);
+  }
+
+  .footer__wordmark {
+    font-size: clamp(2.45rem, 12.2vw, 4.5rem);
   }
 }
 
