@@ -1176,7 +1176,7 @@
     if (!heroStage || !heroMedia || !heroImg) return;
 
     heroKenBurnsTween = gsap.to(heroImg, {
-      scale: 1.12,
+      scale: isMobileViewport() ? 1.05 : 1.12,
       duration: 18,
       ease: 'sine.inOut',
       repeat: -1,
@@ -1192,6 +1192,8 @@
       onLeave: () => heroKenBurnsTween?.pause(),
       onLeaveBack: () => heroKenBurnsTween?.pause()
     });
+
+    if (isMobileViewport()) return;
 
     gsap.timeline({
       scrollTrigger: {
@@ -1421,12 +1423,12 @@
 
       gsap.fromTo(
         img,
-        { scale: 1.4 },
+        { scale: isMobileViewport() ? 1.12 : 1.4 },
         {
           scale: 1,
-          duration: 1.25,
+          duration: 1.15,
           ease: 'expo.out',
-          scrollTrigger: { trigger: card, start: 'top 85%', once: true }
+          scrollTrigger: { trigger: card, start: 'top 88%', once: true }
         }
       );
     });
